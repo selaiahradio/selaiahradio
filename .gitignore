@@ -1,0 +1,11 @@
+temporary/
+public/temporary/
+application/settings/cache.sample.php
+application/settings/database.php
+*.log
+*.tmp
+*.bak
+vendor/
+module-sesatoz-7.5.0.tar
+node_modules/
+.DS_Store

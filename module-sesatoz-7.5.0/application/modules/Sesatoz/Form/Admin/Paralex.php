@@ -1,0 +1,59 @@
+<?php
+
+ /**
+ * socialnetworking.solutions
+ *
+ * @category   Application_Modules
+ * @package    Sesatoz
+ * @copyright  Copyright 2014-2020 Ahead WebSoft Technologies Pvt. Ltd.
+ * @license    https://socialnetworking.solutions/license/
+ * @version    $Id: Paralex.php 2018-10-05  00:00:00 socialnetworking.solutions $
+ * @author     socialnetworking.solutions
+ */
+
+class Sesatoz_Form_Admin_Paralex extends Engine_Form {
+
+  public function init() {
+
+    //New File System Code
+    $banner_options = array('' => '');
+    $files = Engine_Api::_()->getDbTable('files', 'core')->getFiles(array('fetchAll' => 1, 'extension' => array('gif', 'jpg', 'jpeg', 'png', 'webp')));
+    foreach( $files as $file ) {
+      $banner_options[$file->storage_path] = $file->name;
+    }
+    $view = Zend_Registry::isRegistered('Zend_View') ? Zend_Registry::get('Zend_View') : null;
+    $fileLink = $view->baseUrl() . '/admin/files/';
+
+   
+    $this->addElement('Select', 'bannerimage', array(
+        'description' => 'Choose from below the banner image for your website. [Note: You can add a new photo from the "File & Media Manager" section from here: <a href="' . $fileLink . '" target="_blank">File & Media Manager</a>. Leave the field blank if you do not want to show logo.]',
+        'multiOptions' => $banner_options,
+        'escape' => false,
+    ));
+    $this->bannerimage->addDecorator('Description', array('placement' => Zend_Form_Decorator_Abstract::PREPEND, 'escape' => false));
+    
+    $contentText = '<h2 style="font-size: 30px; font-weight: bold; margin-bottom: 20px; text-transform: uppercase;">HELP US MAKE VIDEO BETTER</h2><p style="padding: 0 100px; font-size: 17px; margin-bottom: 20px;">You can help us make Videos even better by uploading your own content. Simply register for an account, select which content you want to contribute and then use our handy upload tool to add them to our library.</p><p style="text-align: center; padding-top: 20px;"><a style="color: #ffffff; padding: 13px 25px; margin: 0px 5px; text-decoration: none; font-weight: bold; border: 2px solid #ffffff;" href="login">LOGIN</a><a style="color: #ffffff; padding: 13px 25px; margin: 0px 5px; text-decoration: none; font-weight: bold; border: 2px solid #ffffff;" href="signup">JOIN NOW</a></p>';
+
+      //UPLOAD PHOTO URL
+      $editorOptions = array(
+        'uploadUrl' => Zend_Controller_Front::getInstance()->getRouter()->assemble(array('module' => 'core', 'controller' => 'index', 'action' => 'upload-photo'), 'default', true),
+      );
+      
+      $this->addElement('TinyMce', 'paralextitle', array(
+          'label' => 'Content',
+          'Description' => 'Enter Content',
+          'required' => true,
+          'allowEmpty' => false,
+          'editorOptions' => $editorOptions, 
+					'value' => $contentText
+      ));
+    
+    
+
+    $this->addElement('Text', 'height', array(
+        'label' => "Enter the height of this widget(in pixels).",
+        'value' => '400',
+    ));
+  }
+
+}

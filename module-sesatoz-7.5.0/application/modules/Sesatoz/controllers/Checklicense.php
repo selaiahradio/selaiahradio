@@ -1,0 +1,17 @@
+<?php
+$domain_name = @base64_encode(str_replace(array('http://','https://','www.'),array('','',''),$_SERVER['HTTP_HOST']));
+$licensekey = Engine_Api::_()->getApi('settings', 'core')->getSetting('sesatoz.licensekey');
+$licensekey = @base64_encode($licensekey);
+
+$sesdomainauth = Engine_Api::_()->getApi('settings', 'core')->getSetting('sesatoz.sesdomainauth');
+$seslkeyauth = Engine_Api::_()->getApi('settings', 'core')->getSetting('sesatoz.seslkeyauth');
+
+if(($domain_name == $sesdomainauth) && ($licensekey == $seslkeyauth)) {
+  Zend_Registry::set('sesatoz_landingpage', 1);
+  Zend_Registry::set('sesatoz_bannerwidget', 1);
+  Zend_Registry::set('sesatoz_header', 1);
+} else {
+  Zend_Registry::set('sesatoz_landingpage', 0);
+  Zend_Registry::set('sesatoz_bannerwidget', 0);
+  Zend_Registry::set('sesatoz_header', 0);
+}
